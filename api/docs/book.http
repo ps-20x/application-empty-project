@@ -1,0 +1,12 @@
+### GET request to example server
+POST https://laravel.dev.test/api/appointments
+Content-Type: application/json
+
+{
+    "service_id": 6000,
+    "health_professional_id": 5000,
+    "starts_at": "2025-12-01 14:30:00",
+    "customer_email": "customer@example.com"
+}
+
+###
