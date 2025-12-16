@@ -1,0 +1,11 @@
+#!/bin/bash
+
+container_id=$(docker ps --filter "name=-php" --format "{{.ID}}")
+base_cmd=(docker exec -it -e TERM=xterm-256color "$container_id" /bin/bash)
+
+if [ "$1" = "exec" ]; then
+    shift
+    "${base_cmd[@]}" -ci "$*"
+else
+    "${base_cmd[@]}"
+fi

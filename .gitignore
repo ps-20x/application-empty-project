@@ -1,0 +1,6 @@
+.env
+.env.testing
+.env.backup
+.idea
+.DS_Store
+.vault-password

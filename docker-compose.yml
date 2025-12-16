@@ -1,0 +1,22 @@
+services:
+  traefik:
+    image: traefik:v3.6
+
+  php:
+    build:
+      context: ./
+      dockerfile: ./api/Dockerfile
+      target: base
+    environment:
+      SSL_MODE: "full"
+    depends_on:
+      - traefik
+
+  nuxt:
+    networks:
+      - development
+    depends_on:
+      - traefik
+
+networks:
+  development:
